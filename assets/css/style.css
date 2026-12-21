@@ -51,6 +51,9 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 20px);
+  /* O menu fora da tela não pode criar rolagem horizontal (especialmente ao dar zoom). */
+  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -64,6 +67,8 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  /* Evita que palavras longas (URLs, e-mails, CEP) estourem a largura no celular. */
+  overflow-wrap: break-word;
 }
 
 body.nav-aberto {
@@ -71,9 +76,12 @@ body.nav-aberto {
 }
 
 img,
-svg {
+svg,
+video {
   display: block;
   max-width: 100%;
+  /* Mantém a proporção original quando a largura muda com zoom/redimensionamento. */
+  height: auto;
 }
 
 a {
@@ -455,6 +463,14 @@ em {
 
 @media (max-width: 1120px) {
   .header-phone {
+    display: none;
+  }
+}
+
+/* Entre ~981 e 1080px o menu já recolheu, mas o botão de WhatsApp ainda
+   empurrava o cabeçalho alguns pixels para fora da tela. */
+@media (max-width: 1080px) {
+  .header-actions .header-wa {
     display: none;
   }
 }
